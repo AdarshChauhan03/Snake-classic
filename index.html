@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- UI Overlay -->
+        <div class="ui-overlay">
+            <!-- Start Screen -->
+            <div id="start-screen" class="game-screen active">
+                <div class="screen-content">
+                    <h1 class="game-title">3D SNAKE</h1>
+                    <div class="game-subtitle">Next Generation Gaming</div>
+                    <div class="instructions">
+                        <h3>How to Play</h3>
+                        <p>Use <strong>Arrow Keys</strong> to control the snake</p>
+                        <p>Collect <strong>glowing orbs</strong> to grow and score points</p>
+                        <p>Avoid hitting walls or yourself</p>
+                    </div>
+                    <button class="btn btn--primary start-btn" onclick="startGame()">
+                        Press SPACEBAR to Start
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game HUD -->
+            <div id="game-hud" class="game-screen">
+                <div class="hud-top">
+                    <div class="score-display">
+                        <span class="score-label">Score</span>
+                        <span id="score-value">0</span>
+                    </div>
+                    <div class="speed-display">
+                        <span class="speed-label">Speed</span>
+                        <span id="speed-value">1</span>
+                    </div>
+                </div>
+                <div class="controls-hint">
+                    <span>Arrow Keys: Move • Space: Pause</span>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="game-screen">
+                <div class="screen-content">
+                    <h2 class="game-over-title">Game Over</h2>
+                    <div class="final-score">
+                        <span class="final-score-label">Final Score</span>
+                        <span id="final-score-value">0</span>
+                    </div>
+                    <div class="game-over-message">
+                        <p id="game-over-reason">Snake collided with wall</p>
+                    </div>
+                    <button class="btn btn--primary restart-btn" onclick="restartGame()">
+                        Press SPACEBAR to Restart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pause Screen -->
+            <div id="pause-screen" class="game-screen">
+                <div class="screen-content">
+                    <h2 class="pause-title">Game Paused</h2>
+                    <p>Press SPACEBAR to continue</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Particle Container -->
+        <div id="particle-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
